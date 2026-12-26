@@ -884,7 +884,7 @@ dependencies = [
 
 [[package]]
 name = "muserunner"
-version = "0.1.0"
+version = "0.15.0"
 dependencies = [
  "android-activity",
  "android_logger",

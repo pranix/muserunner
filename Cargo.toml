@@ -33,6 +33,3 @@ label = "MuseRunner"
 min_sdk_version = 24
 target_sdk_version = 34
 
-[package.metadata.android.signing.release]
-path = "/home/hatch/.android/debug.keystore"
-keystore_password = "android"
