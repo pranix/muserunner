@@ -22,6 +22,12 @@ checkouts. Release builds must be 16KB page-aligned for Android 17:
 RUSTFLAGS="-C link-arg=-Wl,-z,max-page-size=16384" cargo apk build --release
 ```
 
+Release signing is not configured in this repo: add a
+`[package.metadata.android.signing.release]` block to `Cargo.toml`
+pointing at your own keystore before a release build (cargo-apk
+refuses to sign a release APK without one). Debug builds
+(`cargo apk build`) are signed with the standard debug keystore.
+
 Audio is currently skipped: cpal/AAudio initialization kills the app on
 Android 17 / One UI 9, even from a spawned thread. The tone synth code
 remains in `src/lib.rs`, disabled.
