@@ -27,3 +27,8 @@ Android 17 / One UI 9, even from a spawned thread. The tone synth code
 remains in `src/lib.rs`, disabled.
 
 MIT OR Apache-2.0.
+
+## Versioning
+
+Semver, starting at 0.15.0. Every merged PR bumps the patch version
+(0.15.1, 0.15.2, ...); features may bump minor.
