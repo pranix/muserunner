@@ -1,0 +1,38 @@
+[package]
+name = "muserunner"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+crate-type = ["cdylib"]
+
+[target.'cfg(target_os = "android")'.dependencies]
+android-activity = { version = "0.6", features = ["native-activity"] }
+android_logger = "0.15"
+log = "0.4"
+ndk = "0.9"
+font8x8 = "0.3"
+cpal = "0.15"
+
+[dependencies]
+crush-lang-sdk = { path = "../scratch/crush-0.15.5-src/crates/crush-lang-sdk", default-features = false, features = ["stdlib"] }
+crush-vm = { path = "../scratch/crush-0.15.5-src/crates/crush-vm" }
+noonoo-engine = { path = "../noonoo/crates/noonoo-engine" }
+noonoo-paint = { path = "../noonoo/crates/noonoo-paint" }
+noonoo-text = { path = "../noonoo/crates/noonoo-text" }
+noonoo-geometry = { path = "../noonoo/crates/noonoo-geometry" }
+
+[package.metadata.android]
+package = "dev.pranix.muserunner"
+build_targets = ["aarch64-linux-android"]
+
+[package.metadata.android.application]
+label = "MuseRunner"
+
+[package.metadata.android.sdk]
+min_sdk_version = 24
+target_sdk_version = 34
+
+[package.metadata.android.signing.release]
+path = "/home/hatch/.android/debug.keystore"
+keystore_password = "android"
